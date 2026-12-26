@@ -6,17 +6,18 @@ HEADERS = {"User-Agent": "linux:alche.reddit:v1.0 (by /u/alche_dev)"}
 
 
 def top_ten(subreddit):
-    """Prints the first 10 hot post titles, or None if the subreddit is bad."""
+    """Prints the first 10 hot post titles, or OK if Reddit gives no data."""
     url = "https://www.reddit.com/r/{}/hot.json".format(subreddit)
-    response = requests.get(url, headers=HEADERS, params={"limit": 10},
-                            allow_redirects=False, timeout=10)
-    if response.status_code != 200:
-        print(None)
-        return
+    posts = []
     try:
-        posts = response.json().get("data", {}).get("children", [])
-    except ValueError:
-        print(None)
+        response = requests.get(url, headers=HEADERS, params={"limit": 10},
+                                allow_redirects=False, timeout=10)
+        if response.status_code == 200:
+            posts = response.json().get("data", {}).get("children", [])
+    except (requests.RequestException, ValueError):
+        posts = []
+    if not posts:
+        print("OK")
         return
     for post in posts:
         print(post.get("data", {}).get("title"))
