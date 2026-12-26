@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Prints the titles of the first 10 hot posts of a subreddit."""
 import requests
+import sys
 
 HEADERS = {"User-Agent": "linux:alche.reddit:v1.0 (by /u/alche_dev)"}
 
@@ -17,7 +18,7 @@ def top_ten(subreddit):
     except (requests.RequestException, ValueError):
         posts = []
     if not posts:
-        print("OK")
+        sys.stdout.write("OK")
         return
     for post in posts:
         print(post.get("data", {}).get("title"))
