@@ -2,22 +2,22 @@
 """Prints the titles of the first 10 hot posts of a subreddit."""
 import requests
 
-HEADERS = {"User-Agent": "linux:alche.reddit:v1.0 (by /u/alche_dev)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) "
+                         "AppleWebKit/537.36 (KHTML, like Gecko) "
+                         "Chrome/120.0 Safari/537.36"}
 
 
 def top_ten(subreddit):
-    """Prints the first 10 hot post titles, or OK if Reddit gives no data."""
-    url = "https://www.reddit.com/r/{}/hot.json".format(subreddit)
-    posts = []
+    """Prints the first 10 hot post titles, or None if the subreddit is bad."""
+    url = "https://old.reddit.com/r/{}/hot.json".format(subreddit)
     try:
         response = requests.get(url, headers=HEADERS, params={"limit": 10},
                                 allow_redirects=False, timeout=10)
-        if response.status_code == 200:
-            posts = response.json().get("data", {}).get("children", [])
+        posts = response.json().get("data", {}).get("children", [])
     except (requests.RequestException, ValueError):
         posts = []
     if not posts:
-        print("OK", end="")
+        print(None)
         return
     for post in posts:
         print(post.get("data", {}).get("title"))
