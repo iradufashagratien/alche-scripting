@@ -2,13 +2,14 @@
 """Prints the titles of the first 10 hot posts of a subreddit."""
 import requests
 
+HEADERS = {"User-Agent": "linux:alche.reddit:v1.0 (by /u/alche_dev)"}
+
 
 def top_ten(subreddit):
-    """Prints the first 10 hot post titles, or None if invalid subreddit."""
+    """Prints the first 10 hot post titles, or None if the subreddit is bad."""
     url = "https://www.reddit.com/r/{}/hot.json".format(subreddit)
-    headers = {"User-Agent": "linux:alche.api_advanced:v1.0 (by /u/alche_dev)"}
-    response = requests.get(url, headers=headers,
-                            params={"limit": 10}, allow_redirects=False)
+    response = requests.get(url, headers=HEADERS, params={"limit": 10},
+                            allow_redirects=False, timeout=10)
     if response.status_code != 200:
         print(None)
         return
